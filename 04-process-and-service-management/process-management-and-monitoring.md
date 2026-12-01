@@ -25,7 +25,7 @@ At any given moment, multiple processes are running, and the operating system ke
 | ID Type | Description |
 | :--- | :--- |
 | **Process ID (PID)** | The process's unique ID number. |
-| **Parent Process ID (PPID)** | The process that started this one. If the parent exits before the child, the orphaned child is "adopted"—normally by PID 1 (`init`/`systemd`), so its PPID becomes `1`. *(Note: Certain supervisor programs can register to adopt their own orphaned descendants instead, but PID 1 is the default.)* |
+| **Parent Process ID (PPID)** | The process that started this one. If the parent exits before the child, the orphaned child is "adopted"—normally by PID 1 (`init/systemd`), so its PPID becomes `1`. *(Note: Certain supervisor programs can register to adopt their own orphaned descendants instead, but PID 1 is the default.)* |
 | **Thread ID (TID)** | The thread's ID number. For a single-threaded process, this is the same as the PID. In a multi-threaded process, every thread shares the same PID but has its own unique TID. |
 
 ### Process Scheduling and States
@@ -56,6 +56,8 @@ $ ps -eo pid,ppid,stat,comm
 ### Terminating a Process (`kill`)
 Sooner or later, an application will stop responding. To get rid of it, you use the `kill` command. The name `kill` is historical and slightly misleading: the command actually sends signals to a process, not just a termination order.
 
+![Process Terminating](../assets/process-terminating.png)
+
 #### Step 1: Find the PID
 Use `pgrep` to search for the process by name:
 
@@ -76,9 +78,14 @@ $ kill -SIGKILL 4820
 
 > Always try standard termination first by running `kill 4820` (which defaults to `-15` or `SIGTERM`). This politely asks the process to save its data and shut down. Only use `-9` if the process completely refuses to close.
 
+--- 
+
 ## User and Group IDs (UID & GID)
 Multiple people can use a Linux system at the same time, and each can run multiple processes. The operating system uses internal ID numbers to track ownership and access rights.
 
+![UID and GID](../assets/user-id-and-user-group-id.png)
+
+### User ID
 * **Real User ID (RUID):** Identifies the actual, logged-in user who started the process.
 * **Effective User ID (EUID):** Determines the actual access rights and permissions the process has while it is running (this may or may not match the RUID).
 
@@ -87,7 +94,8 @@ Multiple people can use a Linux system at the same time, and each can run multip
 
 > **Takeaway:** The RUID identifies who you are, while the EUID determines what the process is allowed to do.
 
-* **Group IDs (GID):** Users can also be organized into groups. Each group has a Real Group ID (RGID), and the group's access rights are determined by the Effective Group ID (EGID). A user can belong to one or more groups.
+### Group IDs (GID)
+Users can also be organized into groups. Each group has a **Real Group ID (RGID)**, and the group's access rights are determined by the **Effective Group ID (EGID)**. A user can belong to one or more groups.
 
 ### Checking Your IDs (`id`)
 Most of the time, we just talk about the User ID (UID) and Group ID (GID). Check your own IDs and group memberships with `id`:
@@ -96,6 +104,8 @@ Most of the time, we just talk about the User ID (UID) and Group ID (GID). Check
 $ id
 uid=1000(student) gid=1000(student) groups=1000(student),27(sudo),4(adm)
 ```
+
+---
 
 ## Process Priorities and "Niceness"
 At any moment, many processes may be ready to run, but each CPU core (or hardware thread) can only execute one task at a time. Linux lets you adjust a process's scheduling priority to give critical tasks preferential access to CPU time.
@@ -153,9 +163,10 @@ On a graphical desktop (like Ubuntu's GNOME), you can use GNOME System Monitor�
 $ gnome-system-monitor &
 ```
 * **Visual Tracking:** Sort running processes by CPU, Memory, or PID.
-* **Right-Click to Kill:** Right-click any unresponsive app and select End (**SIGTERM**) or Kill (**SIGKILL**).
+* **Right-Click to Kill:** Right-click any unresponsive app and select End (`SIGTERM`) or Kill (`SIGKILL`).
 * **Change Priority Visually:** Right-click a process and choose **Change Priority** to adjust niceness with a simple menu.
 
+---
 
 ## System Load Averages
 System load measures how many tasks are actively using the CPU or waiting in line for their turn. More precisely, Linux load counts processes in three states:
@@ -167,6 +178,9 @@ System load measures how many tasks are actively using the CPU or waiting in lin
 The load average samples this score over the **last 1, 5, and 15 minutes**, letting you see whether activity is spiking right now or settling down.
 
 ### Viewing Load Averages
+
+![Load Avg](../assets/load-average.png)
+
 You can check load averages with `uptime`, `w`, or `top`:
 
 ```Bash
@@ -176,6 +190,8 @@ $ uptime
 * **`0.45`:** Average load over the last **1 minute**.
 * **`0.17`:** Average load over the last **5 minutes**.
 * **`0.12`:** Average load over the last **15 minutes**.
+
+![top](../assets/top.png)
 
 ### The Grocery Store Analogy (Single-Core System)
 Think of a single CPU core as one checkout lane at a grocery store:
@@ -196,6 +212,7 @@ Multiple CPU cores are like multiple checkout lanes. **To calculate true utiliza
 ### The "Linux Quirk" (Disk I/O Wait)
 Unlike many other UNIX systems, Linux includes uninterruptible sleepers (`D` state) in its load average. Because of this, a Linux server bogged down by heavy disk I/O (like a failing drive or massive database write) can show a huge load average (e.g., `20.0`) even when CPU usage is only 5%. The CPUs aren't busy, but the "checkout line" is backed up waiting on the slow disk.
 
+---
 
 ## Job Control (Foreground & Background)
 
@@ -290,6 +307,7 @@ Background jobs are strictly tied to the terminal session that started them—cl
 > $ nohup ./long-backup-script.sh &
 > ```
 
+---
 
 ## Listing Processes: `ps` and `pstree`
 `ps` (Process Status) takes a **one-time snapshot** of running processes at the exact moment you run it. Because of UNIX history, `ps` supports two option styles:
@@ -378,6 +396,7 @@ systemd─┬─ModemManager───2*[{ModemManager}]
 | `pstree <username>` | Shows only the process tree for a specific user. |
 | `pstree -a` | Includes full command-line arguments. |
 
+---
 
 ## Real-Time Monitoring: `top` and Modern Alternatives
 `top` is the terminal equivalent of Task Manager or Activity Monitor—a live, sortable dashboard pre-installed on virtually every Linux server.
@@ -453,19 +472,25 @@ $ sudo dnf install htop        # Fedora / RHEL / CentOS Stream
 $ sudo zypper install htop     # openSUSE
 ```
 
-**htop Quick Tricks:**
+![htop](../assets/htop.png)
+
+**`htop` Quick Tricks:**
 * **`F5`:** Toggle Tree View (like `pstree`).
 * **`F6`:** Choose sort column (`CPU%`, `MEM%`, `PID`).
 * **`F9`:** Send a kill signal to the highlighted process.
 * **`/`:** Search for a process by name.
 
-**atop Quick Tricks:**
+![atop](../assets/atop.png)
+
+**`atop` Quick Tricks:**
 * **`d`:** Switch to Disk I/O view.
 * **`m`:** Switch to Memory view.
 * **`c`:** Show full command lines.
 * **`g`:** Return to the default generic view.
 
-**btop Quick Tricks:**
+![btop](../assets/btop.png)
+
+**`btop` Quick Tricks:**
 * **`Esc` → Options:** Swap color themes (Dracula, Gruvbox, Nord).
 * **`p`:** Cycle through layout presets.
 * **`f`:** Filter processes live as you type.
