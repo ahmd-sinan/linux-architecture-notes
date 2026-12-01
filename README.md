@@ -43,6 +43,7 @@ The documentation here is organized into logical, numbered directories to keep t
 | Document | Description | Link |
 | :--- | :--- | :--- |
 | `systemd-services.md` | Managing background daemons, mastering `systemctl` (start/enable/reload), and checking logs with `journalctl`. | [Read Note](./04-process-and-service-management/systemd-services.md) |
+| `process-management-and-monitoring.md` | Complete guide to Linux processes: PIDs, UID/GID, priorities (`nice`/`renice`), load averages, job control (`&`, `bg`, `fg`, `nohup`), and monitoring (`ps`, `pstree`, `top`, `htop`). | [Read Note](./04-process-and-service-management/process-management-and-monitoring.md) |
 | - | - | - |
 
 
