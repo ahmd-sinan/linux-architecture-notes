@@ -56,6 +56,7 @@ john:x:1002:1002:John Garfield:/home/john:/bin/bash
 ```
 
 | Field | Value | Meaning |
+| :--- | :--- | :--- |
 | 1. Username | `john` | Login name |
 | 2. Password | `x` | Placeholder (actual encrypted password hash lives in `/etc/shadow`) |
 | 3. UID | `1002` | Unique User ID |
