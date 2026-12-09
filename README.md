@@ -56,6 +56,7 @@ The documentation here is organized into logical, numbered directories to keep t
 | Document | Description | Link |
 | :--- | :--- | :--- |
 | `users-groups-and-privileges.md` | Managing Linux accounts and access: active users (`whoami`, `who`, `id`), UID/GID structure (`/etc/passwd`, `/etc/group`), user/group lifecycle (`useradd`, `usermod -aG`, `gpasswd`), and privilege escalation (`su` vs. `sudo`, `visudo`). | [Read Note](./05-users-and-security/users-groups-and-privileges.md) |
+| - | - | - |
 
 ---
 
