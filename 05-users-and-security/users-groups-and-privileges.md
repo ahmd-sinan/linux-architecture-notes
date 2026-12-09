@@ -8,6 +8,8 @@ Linux is a multi-user operating system, meaning multiple people and background s
 
 Before making changes on a multi-user server, you often need to check who you are logged in as and who else is currently on the machine.
 
+![identify user](../assets/identify-user.png)
+
 * **`whoami`**: Prints the exact username of the current active user.
 * **`who`**: Lists all users currently logged into the system, along with their terminal (`TTY`) and login time.
 * **`who -a`**: Displays detailed session info, including system boot time, runlevel, and dead processes.
@@ -76,6 +78,9 @@ developers:x:1005:john,sarah
 ```
 *(Format: `group_name : password_placeholder : GID : comma_separated_members`)*
 
+![Groups](../assets/basics-of-groups.png)
+
+
 ---
 
 ## Managing User Accounts (`useradd`, `passwd`, `userdel`)
@@ -117,6 +122,7 @@ $ sudo groupadd anewgroup
 # Delete an existing group
 $ sudo groupdel anewgroup
 ```
+![Add Groups](../assets/add-and-remove-groups.png)
 
 ### Adding a User to a Group (`usermod -aG`)
 First, check which groups the user currently belongs to, then append the new group using `-a `(append) and `-G` (supplementary groups):
@@ -157,13 +163,18 @@ $ sudo usermod -G rjsquirrel rjsquirrel
 > $ sudo gpasswd -d rjsquirrel anewgroup
 > ```
 
+![Add user to Groups](../assets/adding-users-to-group.png)
 ---
 
 ## The `root` Account & Privilege Escalation (`su` vs. `sudo`)
+![root Account](../assets/root-account.png)
+
 The `root` account (the **superuser**) has unrestricted, total control over the entire system.
 
 * Granting full `root` access is rarely justified—external attackers constantly try to escalate privileges to `root`.
 * Instead of sharing the `root` password, use `sudo` to grant limited administrative privileges temporarily and only for specific commands.
+
+![root and sudo](../assets/elevating-to-root-account.png)
 
 ### `su` vs. `sudo` Comparison
 | Feature | `su` (Switch / Substitute User) | `sudo` (Superuser Do) |
