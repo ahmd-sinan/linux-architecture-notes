@@ -19,6 +19,7 @@ The documentation here is organized into logical, numbered directories to keep t
 | `gui-graphics-stack.md` | Modular GUI architecture, X11 vs. Wayland, Desktop Environments vs. Window Managers (Tiling WMs), and XDG file standards. | [Read Note](./01-system-architecture-and-hardware/gui-graphics-stack.md) |
 | - | - | - |
 
+
 ### 📁 `/02-File-Systems-and-Permissions`
 | Document | Description | Link |
 | :--- | :--- | :--- |
@@ -27,6 +28,7 @@ The documentation here is organized into logical, numbered directories to keep t
 | `file-comparison-and-identification.md` | Utilities for comparing text files (`diff`), sharing code changes via patches (`patch`, `diff3`), and identifying true file formats using content signatures (`file`) | [Read Note](./02-file-systems-and-permissions/file-comparison-and-identification.md) |
 | `file-permissions-and-ownership.md` | Complete guide to Linux access control: reading permission modes (`rwx`), symbolic vs. octal `chmod`, transferring ownership (`chown`, `chgrp`), and default `umask` rules. | [Read Note](./02-file-systems-and-permissions/file-permissions-and-ownership.md) |
 | - | - | - |
+
 
 ### 📁 `/03-Command-Line-Mastery`
 | Document | Description | Link |
@@ -40,6 +42,7 @@ The documentation here is organized into logical, numbered directories to keep t
 | `data-backup-and-cloning.md` | Data management fundamentals: local vs network syncing (`rsync`), directory archiving (`tar`), compression formats (`gzip`, `xz`), and low-level raw disk copying (`dd`). | [Read Note](./03-command-line-mastery/data-backup-and-cloning.md)
 | - | - | - |
 
+
 ### 📁 `/04-Process-and-Service-Management`
 | Document | Description | Link |
 | :--- | :--- | :--- |
@@ -48,6 +51,11 @@ The documentation here is organized into logical, numbered directories to keep t
 | `task-scheduling-and-automation.md` | Automating future and recurring tasks: one-off jobs (`at`), recurring schedules (`cron`/`crontab` 5-field syntax), missed-job recovery (`anacron`, `systemd` timers), and script delays (`sleep`). | [Read Note](./04-process-and-service-management/task-scheduling-and-automation.md) |
 | - | - | - |
 
+
+### 📁 `/05-Users-and-Security`
+| Document | Description | Link |
+| :--- | :--- | :--- |
+| `users-groups-and-privileges.md` | Managing Linux accounts and access: active users (`whoami`, `who`, `id`), UID/GID structure (`/etc/passwd`, `/etc/group`), user/group lifecycle (`useradd`, `usermod -aG`, `gpasswd`), and privilege escalation (`su` vs. `sudo`, `visudo`). | [Read Note](./05-users-and-security/users-groups-and-privileges.md) |
 
 ---
 
