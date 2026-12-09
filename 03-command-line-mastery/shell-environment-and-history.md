@@ -4,7 +4,7 @@ Customizing your shell environment and mastering command history are two of the 
 
 ---
 
-## 1. User Startup Files
+## User Startup Files
 
 When you start a Bash session, it reads one or more startup files to configure your environment before handing you the prompt:
 * **Global Settings (`/etc`):** Files like `/etc/profile` and `/etc/bash.bashrc` define system-wide defaults for **all** users.
@@ -114,7 +114,7 @@ $ SDIRS="s_0*" KROOT=/lib/modules/$(uname -r)/build make modules_install
 ```
 
 ## Key Built-In Variables
-1. `HOME`
+* `HOME`
 Stores the full path to your home directory. `cd`, `cd ~`, and `cd $HOME` are all equivalent.
 
 ```Bash
@@ -128,7 +128,7 @@ $ pwd
 /home/student
 ```
 
-2. `PATH`
+* `PATH`
 An ordered, colon-separated (`:`) list of directories Linux scans from left to right whenever you type a command.
 
 ```Bash
@@ -145,7 +145,7 @@ $ which ls
 > **⚠️ Security Warning (Null Entries in `PATH`):**
 > An empty entry (`:path1` or `path1::path2`) or `.` in PATH means the current working directory. Avoid this (especially for `root`)—if you `cd`into `/tmp` and type `ls`, Linux could accidentally run a malicious script named `ls` sitting in `/tmp` instead of `/usr/bin/ls`.
 
-3. `SHELL`
+* `SHELL`
 Stores the full path to your default command shell:
 
 ```Bash
@@ -153,7 +153,7 @@ $ echo $SHELL
 /bin/bash
 ```
 
-4. `PS1` (Customizing Your Prompt)
+* `PS1` (Customizing Your Prompt)
 **PS1 (Prompt Statement 1)** controls how your command-line prompt looks. Always wrap escape codes in single quotes (`'...'`) so Bash evaluates them dynamically on every new prompt.
 
 | Escape Code | Meaning |
