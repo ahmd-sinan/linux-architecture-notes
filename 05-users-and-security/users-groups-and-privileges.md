@@ -122,7 +122,6 @@ $ sudo groupadd anewgroup
 # Delete an existing group
 $ sudo groupdel anewgroup
 ```
-![Add Groups](../assets/add-and-remove-groups.png)
 
 ### Adding a User to a Group (`usermod -aG`)
 First, check which groups the user currently belongs to, then append the new group using `-a `(append) and `-G` (supplementary groups):
@@ -135,6 +134,7 @@ $ sudo usermod -aG anewgroup rjsquirrel
 $ groups rjsquirrel
 rjsquirrel : rjsquirrel anewgroup
 ```
+![Add Groups](../assets/add-and-remove-groups.png)
 
 > **⚠️ CRITICAL WARNING: Never Forget `-a`!**
 >
@@ -150,6 +150,8 @@ $ sudo groupmod -g 2000 devops
 ```
 
 ### Removing a User from a Group
+![Add user to Groups](../assets/adding-users-to-group.png)
+
 Using `usermod -G` requires retyping every group you want the user to keep (omitting the one to remove):
 
 ```Bash
@@ -163,7 +165,6 @@ $ sudo usermod -G rjsquirrel rjsquirrel
 > $ sudo gpasswd -d rjsquirrel anewgroup
 > ```
 
-![Add user to Groups](../assets/adding-users-to-group.png)
 ---
 
 ## The `root` Account & Privilege Escalation (`su` vs. `sudo`)
