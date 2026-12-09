@@ -114,7 +114,8 @@ $ SDIRS="s_0*" KROOT=/lib/modules/$(uname -r)/build make modules_install
 ```
 
 ## Key Built-In Variables
-* `HOME`
+* **`HOME`**
+
 Stores the full path to your home directory. `cd`, `cd ~`, and `cd $HOME` are all equivalent.
 
 ```Bash
@@ -128,7 +129,8 @@ $ pwd
 /home/student
 ```
 
-* `PATH`
+* **`PATH`**
+
 An ordered, colon-separated (`:`) list of directories Linux scans from left to right whenever you type a command.
 
 ```Bash
@@ -145,7 +147,8 @@ $ which ls
 > **⚠️ Security Warning (Null Entries in `PATH`):**
 > An empty entry (`:path1` or `path1::path2`) or `.` in PATH means the current working directory. Avoid this (especially for `root`)—if you `cd`into `/tmp` and type `ls`, Linux could accidentally run a malicious script named `ls` sitting in `/tmp` instead of `/usr/bin/ls`.
 
-* `SHELL`
+* **`SHELL`**
+
 Stores the full path to your default command shell:
 
 ```Bash
@@ -153,7 +156,8 @@ $ echo $SHELL
 /bin/bash
 ```
 
-* `PS1` (Customizing Your Prompt)
+* **`PS1`** (Customizing Your Prompt)
+
 **PS1 (Prompt Statement 1)** controls how your command-line prompt looks. Always wrap escape codes in single quotes (`'...'`) so Bash evaluates them dynamically on every new prompt.
 
 | Escape Code | Meaning |
@@ -246,6 +250,7 @@ $ sudo !!                 # Expands to: sudo apt update
 ## Essential Terminal Keyboard Shortcuts ⌨
 These shortcuts work across Bash and most CLI tools (**case does not matter**):
 | Shortcut | Action |
+| :--- | :--- |
 | `CTRL-A` / `CTRL-E` | Jump to the beginning (`A`) or end (`E`) of the line. |
 | `CTRL-W` | Delete the word before the cursor. |
 | `CTRL-U` | Delete everything from the beginning of the line to the cursor. |
