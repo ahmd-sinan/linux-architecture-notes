@@ -80,7 +80,7 @@ $ kill -SIGKILL 4820
 
 --- 
 
-## User and Group IDs (UID & GID)
+## Process Ownership (RUID vs. EUID)
 Multiple people can use a Linux system at the same time, and each can run multiple processes. The operating system uses internal ID numbers to track ownership and access rights.
 
 ![UID and GID](../assets/user-id-and-user-group-id.png)
