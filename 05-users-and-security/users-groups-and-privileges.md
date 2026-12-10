@@ -183,7 +183,7 @@ The `root` account (the **superuser**) has unrestricted, total control over the 
 | :--- | :--- | :--- |
 | How it works | Launches a brand-new shell running as another user (defaults to `root`) until you `exit`. | "Runs just one command with elevated privileges, then immediately drops back to your normal user." |
 | Password needed | "The target user's password (e.g., the `root` password)." | Your own user password. |
-| Security & Risk | High risk — easy to forget you are `root` and break the system; requires sharing the root password. | "Preferred & Safer — granular permissions |  logged in system logs, no need to share the `root` password." |
+| Security & Risk | High risk — easy to forget you are `root` and break the system; requires sharing the root password. | Preferred & Safer — granular permissions, logged in system logs, no need to share the `root` password. |
 | Default Setup | Available if a `root` password is set. | Must be enabled per-user (Ubuntu enables it by default for the initial user). |
 
 #### Practical Examples
