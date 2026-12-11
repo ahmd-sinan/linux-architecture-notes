@@ -17,6 +17,8 @@ When you start a Bash session, it reads one or more startup files to configure y
 * Updating `$PATH` so Linux knows where to find your scripts and tools
 
 ### Order of Startup Files (Login vs. Non-Login Shells)
+![Startup Files](../assets/order-of-startup-files.png)
+
 Which files Bash reads depends on whether you are performing a **full system login** or simply opening a **new terminal window/tab**.
 
 **A. Login Shell (First System Login / SSH):**
@@ -42,6 +44,7 @@ Opening a new terminal window inside your desktop does **not** trigger a full lo
 ---
 
 ## Aliases (`alias` & `unalias`)
+![Aliases](../assets/aliases.png)
 
 Aliases let you create short nicknames for long commands or change the default flags of existing commands.
 
@@ -114,7 +117,7 @@ $ SDIRS="s_0*" KROOT=/lib/modules/$(uname -r)/build make modules_install
 ```
 
 ## Key Built-In Variables
-* **`HOME`**
+### `HOME`
 
 Stores the full path to your home directory. `cd`, `cd ~`, and `cd $HOME` are all equivalent.
 
@@ -128,8 +131,9 @@ $ cd $HOME
 $ pwd
 /home/student
 ```
+![HOME](../assets/HOME-variable-commands.png)
 
-* **`PATH`**
+### `PATH`
 
 An ordered, colon-separated (`:`) list of directories Linux scans from left to right whenever you type a command.
 
@@ -143,11 +147,12 @@ $ echo $PATH
 $ which ls
 /usr/bin/ls
 ```
+![PATH](../assets/PATH-variable.png)
 
 > **⚠️ Security Warning (Null Entries in `PATH`):**
 > An empty entry (`:path1` or `path1::path2`) or `.` in PATH means the current working directory. Avoid this (especially for `root`)—if you `cd`into `/tmp` and type `ls`, Linux could accidentally run a malicious script named `ls` sitting in `/tmp` instead of `/usr/bin/ls`.
 
-* **`SHELL`**
+### `SHELL`
 
 Stores the full path to your default command shell:
 
@@ -156,7 +161,7 @@ $ echo $SHELL
 /bin/bash
 ```
 
-* **`PS1`** (Customizing Your Prompt)
+### `PS1` (Customizing Your Prompt)
 
 **PS1 (Prompt Statement 1)** controls how your command-line prompt looks. Always wrap escape codes in single quotes (`'...'`) so Bash evaluates them dynamically on every new prompt.
 
@@ -178,6 +183,7 @@ $ export PS1='[\d] \u@\h:\w (\!)$ '
 # 3. Restore your original prompt anytime
 $ PS1=$OLD_PS1
 ```
+![PS1](../assets/PS1-variable.png)
 
 ---
 
@@ -188,6 +194,8 @@ Bash tracks previously entered commands in a history buffer and saves them to `~
 $ history        # Show full numbered history
 $ history 10     # Show only the last 10 commands
 ```
+![History](../assets/previous-commands.png)
+
 > **📝 Multi-Terminal Note:**
 > 
 > If you have multiple terminal windows open, each session keeps its history in RAM and only writes it to `~/.bash_history` when that session exits.
@@ -209,6 +217,8 @@ export HISTCONTROL=ignoreboth
 export HISTIGNORE="ls:pwd:clear:exit"
 ```
 *(With `ignorespace` enabled, typing a single space before a command—like  `export API_KEY=secret—keeps` it out of your history.)*
+
+![History](../assets/history-environment-variables.png)
 
 ### Searching & Re-Running Previous Commands
 Reverse Intelligent Search (`CTRL-R`)
