@@ -75,16 +75,7 @@ Symbolic syntax can be tedious when setting all permissions at once. SysAdmins c
 
 You pass **three digits** to `chmod` (one each for `u`, `g`, and `o`):
 
-```Bash
-$touch somefile$ ls -l somefile
--rw-r--r-- 1 student users 0 Jan 17 11:46 somefile
-
-$chmod uo+x,g-w somefile$ ls -l somefile
--rwxr--r-x 1 student users 0 Jan 17 11:46 somefile
-
-$chmod 755 somefile$ ls -l somefile
--rwxr-xr-x 1 student users 0 Jan 17 11:46 
-```
+![chmod](../assets/chmod.png)
 
 ### Common Industry Permission Presets
 | Mode | Symbolic | Common Use Case |
@@ -101,6 +92,8 @@ $chmod 755 somefile$ ls -l somefile
 Only the superuser (`sudo/root`) can transfer file ownership to another user. You can change just the owner (`chown user file`), or change **both owner and group at the same time** using a colon (`chown user:group file`).
 
 ### Practical `chown` Walkthrough
+![chown](../assets/chown.png)
+
 ```Bash
 # 1. Create two empty files (owned by current user 'coop' and group 'coop')
 $touch file1 file2$ ls -l file?
@@ -135,6 +128,8 @@ $ sudo rm file?
 Use `chgrp` when you only want to change the **group** associated with a file or directory, leaving the user owner untouched.
 
 ### Practical `chgrp` Walkthrough
+![chgrp](../assets/chgrp.png)
+
 ```Bash
 # 1. Create file1 (owned by user 'coop', group 'coop')
 $touch file1$ ls -l file1
