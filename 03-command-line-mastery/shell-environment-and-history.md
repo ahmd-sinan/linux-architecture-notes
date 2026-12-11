@@ -209,6 +209,8 @@ $ history 10     # Show only the last 10 commands
 | `HISTCONTROL` | Controls storage: `ignoredups` (skip consecutive duplicates), `ignorespac`e (skip commands starting with a space), or `ignoreboth`. |
 | `HISTIGNORE` | Colon-separated list of commands to never save to history. |
 
+![History Variables](../assets/history-environment-variables.png)
+
 #### Recommended `~/.bashrc` History Config:
 ```Bash
 export HISTSIZE=5000
@@ -217,8 +219,6 @@ export HISTCONTROL=ignoreboth
 export HISTIGNORE="ls:pwd:clear:exit"
 ```
 *(With `ignorespace` enabled, typing a single space before a command—like  `export API_KEY=secret—keeps` it out of your history.)*
-
-![History](../assets/history-environment-variables.png)
 
 ### Searching & Re-Running Previous Commands
 Reverse Intelligent Search (`CTRL-R`)
