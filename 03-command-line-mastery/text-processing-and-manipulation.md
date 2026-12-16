@@ -59,6 +59,7 @@ $ cat << EOF > greeting.txt
   echo "Your home folder is $HOME"
   EOF
   ```
+![cat](../assets/using-cat.png)
 
 ### `echo` (Display Text or Variables)
 `echo` prints whatever text you give it to the screen. It is commonly used to check environment variables or quickly write a single line into a file.
@@ -114,6 +115,7 @@ $ head /etc/passwd             # First 10 lines
 $ head -n 5 /etc/passwd        # First 5 lines
 $ head -5 /etc/passwd          # Shorthand for first 5 lines
 ```
+![Head](../assets/head.png)
 
 ### `tail` (View the Bottom & Watch Live Logs)
 `tail` prints the **last 10 lines** of a file by default. This is essential for troubleshooting logs, because the newest errors are always at the bottom.
@@ -122,6 +124,8 @@ $ head -5 /etc/passwd          # Shorthand for first 5 lines
 $ tail /var/log/syslog         # Last 10 lines
 $ tail -n 20 /var/log/syslog   # Last 20 lines
 ```
+![Tail](../assets/tail.png)
+
 
 **Watching a File in Real Time (`tail -f` and `tail -F`):**
 * **`tail -f logfile.log`**: Keeps the file open and prints new lines the instant they are written (press `CTRL-C` to stop).
@@ -155,6 +159,8 @@ If you run `cat` or `grep` on a compressed `.gz` file, you will just see unreada
 While languages like Python can also process text, **`sed`** and **`awk`** are much faster for quick command-line tasks and are **pre-installed on virtually every Linux server**, even minimal containers where Python may not exist.
 
 ### `sed` (Stream Editor)
+![sed](../assets/sed.png)
+
 `sed` reads text one line at a time, automatically finds and replaces (or deletes) text, and prints the updated result to the screen. **By default, `sed` does NOT modify your original file**—it only previews the changes.
 
 **Basic Find-and-Replace Syntax:** `sed 's/old/new/g' filename`
@@ -180,6 +186,7 @@ $ sed '/^$/d' config.txt
 # Use '|' instead of '/' when replacing file paths so it stays readable
 $ sed 's|/usr/local/bin|/opt/bin|g' script.sh
 ```
+![sed](../assets/sed-command.png)
 
 > ⚠️ **Editing Files In-Place (`sed -i`):**
 > Adding **`-i`** overwrites the original file permanently. To stay safe, pass a backup extension like **`-i.bak`**:
@@ -194,6 +201,8 @@ $ sed 's|/usr/local/bin|/opt/bin|g' script.sh
 * Columns are numbered **`$1`**, **`$2`**, **`$3`**, etc. (**`$0`** means the entire line, **`$NF`** means the last column).
 * By default, `awk` splits columns by **spaces/tabs**. Use **`-F`** to set a custom delimiter (like `-F:` for colons or `-F,` for commas).
 
+![awk](../assets/awk-operations.png)
+
 ```bash
 # Print column 1 (username) and column 7 (shell) from /etc/passwd
 $ awk -F: '{ print "User: " $1 " | Shell: " $7 }' /etc/passwd | head -3
@@ -204,6 +213,7 @@ User: bin | Shell: /usr/sbin/nologin
 # Filter rows: print only users whose UID (column 3) is 1000 or higher
 $ awk -F: '$3 >= 1000 { print $1, $3 }' /etc/passwd
 ```
+![awk operation](../assets/awk.png)
 
 ---
 
@@ -238,6 +248,7 @@ dave 25
 charlie 10
 alice 2
 ```
+![Sort](../assets/sort.png)
 
 **Essential `sort` Flags:**
 | Flag | Meaning | Example |
@@ -249,6 +260,8 @@ alice 2
 | **`-f`** | **Ignore case** (`apple` and `Apple` treated equally). | `sort -f words.txt` |
 | **`-u`** | **Unique** — sort and remove duplicate lines in one step. | `sort -u names.txt` |
 | **`-h`** | **Human-readable** numbers (understands `K`, `M`, `G` file sizes). | `du -sh * \| sort -hr` |
+
+![Sort flags](../assets/using-sort.png)
 
 ---
 
@@ -293,12 +306,16 @@ cherry
 ```
 *(Tip: Add `-i` to ignore uppercase/lowercase differences, e.g., `uniq -ic`.)*
 
+![Uniq](../assets/uniq.png)
+
 ---
 
 ## Merging & Splitting Files (`paste`, `join`, `split`)
 
 ### `paste` (Stitching Files Side-by-Side)
 `paste` combines two or more files **horizontally**—putting Line 1 of `file1` next to Line 1 of `file2`, separated by a **Tab** by default.
+
+![Paste](../assets/paste.png)
 
 **Sample files:**
 ```text
@@ -326,11 +343,15 @@ $ paste -d ',' ids.txt names.txt
 $ paste -s -d ',' names.txt
 Alice,Bob,Charlie
 ```
+![Paste](../assets/using-paste.png)
 
 ---
 
 ### `join` (Database-Style Merging on a Common Column)
 While `paste` blindly glues lines together by line number, **`join`** acts like a database JOIN: it looks for a **matching key column** (Column 1 by default) in both files and merges matching rows **without repeating the key column**.
+
+![Join](../assets/join.png)
+
 
 > ⚠️ **Important:** Both files **must be sorted** on the common column before running `join`!
 
@@ -351,9 +372,13 @@ $ join users.txt cities.txt
 ```
 *(Use `-t ','` if your files are comma-separated, and `-1 2 -2 1` if you want to join Column 2 of file 1 with Column 1 of file 2.)*
 
+![Join](../assets/using-join.png)
+
 ---
 
 ### `split` (Breaking Large Files into Smaller Chunks)
+![Split](../assets/split.png)
+
 If a log file or backup archive is too big to open, email, or upload, **`split`** chops it into smaller, equal-sized pieces while leaving the original file untouched.
 
 * **Default:** Splits every **1,000 lines**, naming the output files `xaa`, `xab`, `xac`, etc.
@@ -370,6 +395,8 @@ $ split -b 10M -d backup.tar.gz part_
 # 3. Reassemble the pieces back into the original file using cat
 $ cat part_* > restored_backup.tar.gz
 ```
+
+![Split](../assets/using-split.png)
 
 ---
 
@@ -405,6 +432,7 @@ $ strings -f /usr/bin/[h-k]* | grep GPL
 # Only show strings that are at least 8 characters long (-n 8) to reduce noise
 $ strings -n 8 unknown_binary | grep -iE "http|/etc/|error"
 ```
+![Strings](../assets/strings.png)
 
 ---
 
@@ -444,6 +472,8 @@ $ tr -s '\n' ' ' < words.txt
 ```
 *(Useful built-in character classes: `[:lower:]`, `[:upper:]`, `[:digit:]`, `[:space:]`, `[:print:]`.)*
 
+![tr](../assets/tr.png)
+
 ---
 
 ### `tee` (Split Output to Screen AND File)
@@ -461,6 +491,7 @@ $ date | tee -a activity.log
 # 3. Save the exact same output to multiple files at once
 $ echo "Backup complete" | tee log1.txt log2.txt
 ```
+![tee](../assets/tee.png)
 
 > 🛡️ **SysAdmin Pro-Tip (Writing to `root`-Owned Files):**
 > Running `sudo echo "127.0.0.1 app.local" >> /etc/hosts` fails with *Permission Denied* because your normal shell handles `>>` before `sudo` runs. Use **`sudo tee -a`** instead:
@@ -494,6 +525,8 @@ $ ls -1 | wc -l
 # Count how many times "ERROR" appears in a log file
 $ grep "ERROR" /var/log/syslog | wc -l
 ```
+
+![wc](../assets/wc.png)
 
 ---
 
@@ -544,6 +577,8 @@ $ ls -l | cut -c 1-10
 drwxr-xr-x
 -rw-r--r--
 ```
+
+![Cut](../assets/cut.png)
 
 > 💡 **Beginner Gotcha (`cut` vs. Multiple Spaces):**
 > `cut -d ' '` treats *every single space* as a separate column. Because commands like `ls -l` use multiple spaces to line up text, `cut -d ' ' -f 3` can grab the wrong column! Fix this by squeezing spaces first with `tr -s ' '` (`ls -l | tr -s ' ' | cut -d ' ' -f 3`), or simply use `awk '{ print $3 }'`.
