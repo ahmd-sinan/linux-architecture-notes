@@ -41,6 +41,7 @@ The documentation here is organized into logical, numbered directories to keep t
 | `text-editors.md` | Comprehensive guide to Linux text editing. Covers plain-text philosophy, basic CLI file creation, everyday editors (`nano`, GUI, VS Code), and advanced survival guides for `vim` (modal editing) and `emacs`, plus `$EDITOR` configuration. | [Read Note](./03-command-line-mastery/text-editors.md) |
 | `data-backup-and-cloning.md` | Data management fundamentals: local vs network syncing (`rsync`), directory archiving (`tar`), compression formats (`gzip`, `xz`), and low-level raw disk copying (`dd`). | [Read Note](./03-command-line-mastery/data-backup-and-cloning.md)
 | `shell-environment-and-history.md` | Customizing and navigating Bash: startup files (`.profile`, `.bashrc`), aliases, environment variables (`HOME`, `PATH`, `SHELL`, `PS1`), command history (`CTRL-R`, `!!`, `!$`), and terminal shortcuts. | [Read Note](./03-command-line-mastery/shell-environment-and-history.md) |
+| `text-processing-and-manipulation.md` | Complete guide to CLI text viewing and transformation: `cat`/`tac`/`echo`, `less`/`head`/`tail`, compressed viewing (`z*`), `sed` & `awk`, sorting/merging (`sort`, `uniq`, `paste`, `join`, `split`), regex, `strings`, and `tr`/`tee`/`wc`/`cut`. | [Read Note](./03-command-line-mastery/text-processing-and-manipulation.md) |
 | - | - | - |
 
 
