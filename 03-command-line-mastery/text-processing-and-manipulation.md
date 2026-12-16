@@ -136,7 +136,7 @@ If you run `cat` or `grep` on a compressed `.gz` file, you will just see unreada
 | Command | What It Does |
 | :--- | :--- |
 | **`zcat file.txt.gz`** | Prints the contents of a `.gz` file to the screen. |
-| **`zless file.txt.gz`<br>or<br>`zmore file.txt.gz`** | Opens a `.gz` file in `less`/`more` so you can scroll and search. *(Also works on normal uncompressed files!)* |
+| **`zless file.txt.gz`<br>or<br>`zmore file.txt.gz`** | Opens a `.gz` file in `less`/`more`. *(Also works on normal uncompressed files!)* |
 | **`zgrep "error" file.log.gz`** | Searches for `"error"` inside a compressed `.gz` log. |
 | **`zdiff file1.gz file2.gz`** | Compares two compressed files line by line. |
 
