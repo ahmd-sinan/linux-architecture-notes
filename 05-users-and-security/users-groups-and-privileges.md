@@ -8,6 +8,8 @@ Linux is a multi-user operating system, meaning multiple people and background s
 
 Before making changes on a multi-user server, you often need to check who you are logged in as and who else is currently on the machine.
 
+![identify user](../assets/identify-user.png)
+
 * **`whoami`**: Prints the exact username of the current active user.
 * **`who`**: Lists all users currently logged into the system, along with their terminal (`TTY`) and login time.
 * **`who -a`**: Displays detailed session info, including system boot time, runlevel, and dead processes.
@@ -76,6 +78,9 @@ developers:x:1005:john,sarah
 ```
 *(Format: `group_name : password_placeholder : GID : comma_separated_members`)*
 
+![Groups](../assets/basics-of-groups.png)
+
+
 ---
 
 ## Managing User Accounts (`useradd`, `passwd`, `userdel`)
@@ -119,6 +124,8 @@ $ sudo groupdel anewgroup
 ```
 
 ### Adding a User to a Group (`usermod -aG`)
+![Add Groups](../assets/add-and-remove-groups.png)
+
 First, check which groups the user currently belongs to, then append the new group using `-a `(append) and `-G` (supplementary groups):
 ```Bash
 $ groups rjsquirrel
@@ -133,6 +140,8 @@ rjsquirrel : rjsquirrel anewgroup
 > **⚠️ CRITICAL WARNING: Never Forget `-a`!**
 >
 > If you run `usermod -G anewgroup rjsquirrel` without `-a`, Linux will overwrite the user's supplementary group list—removing them from every other group they belonged to (including `sudo`!). Always use `-aG` when adding a user to a group.
+
+![Add user to Groups](../assets/adding-users-to-group.png)
 
 ### Modifying Group Properties (`groupmod`)
 ```Bash
@@ -160,17 +169,21 @@ $ sudo usermod -G rjsquirrel rjsquirrel
 ---
 
 ## The `root` Account & Privilege Escalation (`su` vs. `sudo`)
+![root Account](../assets/root-account.png)
+
 The `root` account (the **superuser**) has unrestricted, total control over the entire system.
 
 * Granting full `root` access is rarely justified—external attackers constantly try to escalate privileges to `root`.
 * Instead of sharing the `root` password, use `sudo` to grant limited administrative privileges temporarily and only for specific commands.
+
+![root and sudo](../assets/elevating-to-root-account.png)
 
 ### `su` vs. `sudo` Comparison
 | Feature | `su` (Switch / Substitute User) | `sudo` (Superuser Do) |
 | :--- | :--- | :--- |
 | How it works | Launches a brand-new shell running as another user (defaults to `root`) until you `exit`. | "Runs just one command with elevated privileges, then immediately drops back to your normal user." |
 | Password needed | "The target user's password (e.g., the `root` password)." | Your own user password. |
-| Security & Risk | High risk — easy to forget you are `root` and break the system; requires sharing the root password. | "Preferred & Safer — granular permissions |  logged in system logs, no need to share the `root` password." |
+| Security & Risk | High risk — easy to forget you are `root` and break the system; requires sharing the root password. | Preferred & Safer — granular permissions, logged in system logs, no need to share the `root` password. |
 | Default Setup | Available if a `root` password is set. | Must be enabled per-user (Ubuntu enables it by default for the initial user). |
 
 #### Practical Examples
