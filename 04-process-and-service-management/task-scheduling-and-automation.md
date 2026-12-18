@@ -31,7 +31,7 @@ $ at 3:00 PM tomorrow        # Run tomorrow afternoon
 $ at 09:00 Monday            # Run next Monday morning
 ```
 
-### Managing Pending `a`t Jobs
+### Managing Pending `at` Jobs
 * **`atq` (or `at -l`):** Lists all pending jobs waiting in the queue along with their job numbers.
 * **`atrm <job_number>` (or `at -d <job_number>`):** Cancels and removes a scheduled job (e.g., `atrm 3`).
 * **`at -c <job_number>`:** Displays the exact commands and environment variables that will run for that job.
