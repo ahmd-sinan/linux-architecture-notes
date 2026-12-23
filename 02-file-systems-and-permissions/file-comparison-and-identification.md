@@ -75,6 +75,8 @@ The `patch` command reads this difference file and automatically injects those e
 $ patch original.c < fix.patch
 patching file original.c
 ```
+If you ever apply a patch and want to **undo** it right away, `patch -R original.c < fix.patch` rolls it back.
+
 ### Three-Way Merges (`diff3`)
 When two developers independently edit the exact same original file, you must figure out how their respective versions diverged.
 ```bash
