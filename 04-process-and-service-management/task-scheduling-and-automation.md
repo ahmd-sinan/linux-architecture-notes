@@ -185,7 +185,7 @@ $ while ! ping -c 1 google.com; do sleep 5; done
 ## Job Scheduling at a Glance
 | Utility | Best Used For | Example Scenario |
 | :--- | :--- | :--- |
-| `at` | "Running a single, non-repeating command at a specific future time." | Running a script at 3:00 PM today while you're away from your desk. |
-| `cron` | "Running repeating jobs on a fixed, clock-based schedule." | Running a database backup every Sunday at midnight. |
+| `at` | Running a single, non-repeating command at a specific future time. | Running a script at 3:00 PM today while you're away from your desk. |
+| `cron` | Running repeating jobs on a fixed, clock-based schedule. | Running a database backup every Sunday at midnight. |
 `anacron` | Catching up missed periodic jobs (daily/weekly/monthly) on systems that get turned off. | Making sure weekly log rotation still runs on a workstation after it powers back on. |
 | `sleep` | Pausing a script or command for a set time interval. | Waiting 30 seconds before retrying a network connection. |
