@@ -134,11 +134,13 @@ Use `chgrp` when you only want to change the **group** associated with a file or
 
 ```Bash
 # 1. Create file1 (owned by user 'coop', group 'coop')
-$touch file1$ ls -l file1
+$ touch file1
+$ ls -l file1
 -rw-rw-r-- 1 coop coop 0 Jan  5 12:00 file1
 
 # 2. Change the group ownership to 'bin'
-$sudo chgrp bin file1$ ls -l file1
+$ sudo chgrp bin file1
+$ ls -l file1
 -rw-rw-r-- 1 coop bin 0 Jan  5 12:00 file1
 
 # 3. Remove file1 (succeeds without sudo because 'coop' is still the file owner!)
