@@ -96,7 +96,8 @@ Only the superuser (`sudo/root`) can transfer file ownership to another user. Yo
 
 ```Bash
 # 1. Create two empty files (owned by current user 'coop' and group 'coop')
-$touch file1 file2$ ls -l file?
+$ touch file1 file2
+$ ls -l file?
 -rw-rw-r-- 1 coop coop 0 Jan  5 11:48 file1
 -rw-rw-r-- 1 coop coop 0 Jan  5 11:48 file2
 
