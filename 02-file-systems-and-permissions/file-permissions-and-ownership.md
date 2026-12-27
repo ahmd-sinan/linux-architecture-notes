@@ -101,7 +101,8 @@ $touch file1 file2$ ls -l file?
 -rw-rw-r-- 1 coop coop 0 Jan  5 11:48 file2
 
 # 2. Change ONLY the user owner of file2 to root (requires sudo)
-$sudo chown root file2$ ls -l file?
+$ sudo chown root file2
+$ ls -l file?
 -rw-rw-r-- 1 coop coop 0 Jan  5 11:48 file1
 -rw-rw-r-- 1 root coop 0 Jan  5 11:48 file2
 
