@@ -123,12 +123,14 @@ Only the superuser (`sudo/root`) can transfer file ownership to another user. Yo
 
 ```bash
 # 1. Create two empty files (owned by current user 'coop' and group 'coop')
-$touch file1 file2$ ls -l file?
+$ touch file1 file2
+$ ls -l file?
 -rw-rw-r-- 1 coop coop 0 Jan  5 11:48 file1
 -rw-rw-r-- 1 coop coop 0 Jan  5 11:48 file2
 
 # 2. Change ONLY the user owner of file2 to root (requires sudo)
-$sudo chown root file2$ ls -l file?
+$ sudo chown root file2
+$ ls -l file?
 -rw-rw-r-- 1 coop coop 0 Jan  5 11:48 file1
 -rw-rw-r-- 1 root coop 0 Jan  5 11:48 file2
 
@@ -159,11 +161,13 @@ Use `chgrp` when you only want to change the **group** associated with a file or
 
 ```bash
 # 1. Create file1 (owned by user 'coop', group 'coop')
-$touch file1$ ls -l file1
+$ touch file1
+$ ls -l file1
 -rw-rw-r-- 1 coop coop 0 Jan  5 12:00 file1
 
 # 2. Change the group ownership to 'bin'
-$sudo chgrp bin file1$ ls -l file1
+$ sudo chgrp bin file1
+$ ls -l file1
 -rw-rw-r-- 1 coop bin 0 Jan  5 12:00 file1
 
 # 3. Remove file1 (succeeds without sudo because 'coop' is still the file owner!)

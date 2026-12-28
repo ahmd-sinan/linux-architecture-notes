@@ -42,6 +42,8 @@ To make `grep` even more powerful, you can modify its behavior with flags:
 | **`-n`** | **Line Numbers:** Displays the exact line number where the match was found. | `$ grep -n "Port" /etc/ssh/sshd_config` (Tells you exactly where to edit a file). |
 | **`-r`** | **Recursive:** Searches through all files inside a directory and its subdirectories. | `$ grep -r "192.168.1.50" /etc/` (Finds which configuration file contains this IP address). |
 
+![Grep](../assets/grep.png)
+
 ---
 
 ## Wildcards (The Shell's Magic Placeholders) 

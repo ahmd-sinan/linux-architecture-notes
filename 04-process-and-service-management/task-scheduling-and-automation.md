@@ -31,7 +31,7 @@ $ at 3:00 PM tomorrow        # Run tomorrow afternoon
 $ at 09:00 Monday            # Run next Monday morning
 ```
 
-### Managing Pending `a`t Jobs
+### Managing Pending `at` Jobs
 * **`atq` (or `at -l`):** Lists all pending jobs waiting in the queue along with their job numbers.
 * **`atrm <job_number>` (or `at -d <job_number>`):** Cancels and removes a scheduled job (e.g., `atrm 3`).
 * **`at -c <job_number>`:** Displays the exact commands and environment variables that will run for that job.
@@ -185,7 +185,7 @@ $ while ! ping -c 1 google.com; do sleep 5; done
 ## Job Scheduling at a Glance
 | Utility | Best Used For | Example Scenario |
 | :--- | :--- | :--- |
-| `at` | "Running a single, non-repeating command at a specific future time." | Running a script at 3:00 PM today while you're away from your desk. |
-| `cron` | "Running repeating jobs on a fixed, clock-based schedule." | Running a database backup every Sunday at midnight. |
+| `at` | Running a single, non-repeating command at a specific future time. | Running a script at 3:00 PM today while you're away from your desk. |
+| `cron` | Running repeating jobs on a fixed, clock-based schedule. | Running a database backup every Sunday at midnight. |
 `anacron` | Catching up missed periodic jobs (daily/weekly/monthly) on systems that get turned off. | Making sure weekly log rotation still runs on a workstation after it powers back on. |
 | `sleep` | Pausing a script or command for a set time interval. | Waiting 30 seconds before retrying a network connection. |
