@@ -52,8 +52,8 @@ $ cat << EOF > greeting.txt
 > Today is: $(date)
 > EOF
 ```
-* **Variable expansion:** In the example above, `$HOME` and `$(date)` are automatically replaced with their real values.
-* **Preventing expansion:** If you are writing a script and want to keep literal `$` signs untouched, put single quotes around `'EOF'`:
+- **Variable expansion:** In the example above, `$HOME` and `$(date)` are automatically replaced with their real values.
+- **Preventing expansion:** If you are writing a script and want to keep literal `$` signs untouched, put single quotes around `'EOF'`:
   ```bash
   $ cat << 'EOF' > script.sh
   echo "Your home folder is $HOME"
@@ -128,8 +128,8 @@ $ tail -n 20 /var/log/syslog   # Last 20 lines
 
 
 **Watching a File in Real Time (`tail -f` and `tail -F`):**
-* **`tail -f logfile.log`**: Keeps the file open and prints new lines the instant they are written (press `CTRL-C` to stop).
-* **`tail -F logfile.log`**: Better for production servers. If the system rotates (renames) the log file and creates a fresh one, `-F` automatically follows the new file instead of getting stuck on the old one.
+- **`tail -f logfile.log`**: Keeps the file open and prints new lines the instant they are written (press `CTRL-C` to stop).
+- **`tail -F logfile.log`**: Better for production servers. If the system rotates (renames) the log file and creates a fresh one, `-F` automatically follows the new file instead of getting stuck on the old one.
 
 ---
 
@@ -164,10 +164,10 @@ While languages like Python can also process text, **`sed`** and **`awk`** are m
 `sed` reads text one line at a time, automatically finds and replaces (or deletes) text, and prints the updated result to the screen. **By default, `sed` does NOT modify your original file**—it only previews the changes.
 
 **Basic Find-and-Replace Syntax:** `sed 's/old/new/g' filename`
-* `s` = substitute (replace)
-* `old` = the text to find
-* `new` = the replacement text
-* `g` = global (replace **every** match on the line, not just the first one)
+- `s` = substitute (replace)
+- `old` = the text to find
+- `new` = the replacement text
+- `g` = global (replace **every** match on the line, not just the first one)
 
 ```bash
 # Replace "hate" with "love" in piped text
@@ -197,9 +197,10 @@ $ sed 's|/usr/local/bin|/opt/bin|g' script.sh
 
 ### `awk` (Column Extraction & Filtering)
 `awk` is built for structured text arranged in rows and columns (like `/etc/passwd`, CSV files, or server logs).
-* Every line is treated as a **row (record)**.
-* Columns are numbered **`$1`**, **`$2`**, **`$3`**, etc. (**`$0`** means the entire line, **`$NF`** means the last column).
-* By default, `awk` splits columns by **spaces/tabs**. Use **`-F`** to set a custom delimiter (like `-F:` for colons or `-F,` for commas).
+- Every line is treated as a **row (record)**.
+- Columns are numbered **`$1`**, **`$2`**, **`$3`**, etc. (**`$0`** means the entire line, **`$NF`** means the last column).
+- By default, `awk` splits columns by **spaces/tabs**. Use **`-F`** to set a custom delimiter (like `-F:` for colons or `-F,` for commas).
+- Use **`-v OFS="..."`** to set a custom **Output Field Separator** (the character `awk` puts between comma-separated fields in `print`; the default is a single space).
 
 ![awk](../assets/awk-operations.png)
 
@@ -213,6 +214,88 @@ User: bin | Shell: /usr/sbin/nologin
 # Filter rows: print only users whose UID (column 3) is 1000 or higher
 $ awk -F: '$3 >= 1000 { print $1, $3 }' /etc/passwd
 ```
+
+**Practical CSV Walkthrough (`people.csv`):**
+```bash
+# View the sample CSV file
+$ cat people.csv
+1,Aarav,28
+2,Meera,34
+3,Rohan,22
+4,Ananya,41
+5,Karthik,19
+6,Diya,30
+7,Vikram,45
+8,Neha,26
+9,Siddharth,37
+10,Priya,24
+
+# Print every full line ($0)
+$ awk -F, '{print $0}' people.csv
+1,Aarav,28
+2,Meera,34
+3,Rohan,22
+4,Ananya,41
+5,Karthik,19
+6,Diya,30
+7,Vikram,45
+8,Neha,26
+9,Siddharth,37
+10,Priya,24
+
+# Print only the 1st column (IDs)
+$ awk -F, '{print $1}' people.csv
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+# Print columns 1 and 2 (separated by the default space)
+$ awk -F, '{print $1, $2}' people.csv
+1 Aarav
+2 Meera
+3 Rohan
+4 Ananya
+5 Karthik
+6 Diya
+7 Vikram
+8 Neha
+9 Siddharth
+10 Priya
+
+# Change the Output Field Separator (OFS) from a space to a colon (:)
+$ awk -F, -v OFS=":" '{print $1, $2, $3}' people.csv
+1:Aarav:28
+2:Meera:34
+3:Rohan:22
+4:Ananya:41
+5:Karthik:19
+6:Diya:30
+7:Vikram:45
+8:Neha:26
+9:Siddharth:37
+10:Priya:24
+
+# Format columns into custom readable sentences
+$ awk -F, '{print $2 " is " $3 " yrs old"}' people.csv
+Aarav is 28 yrs old
+Meera is 34 yrs old
+Rohan is 22 yrs old
+Ananya is 41 yrs old
+Karthik is 19 yrs old
+Diya is 30 yrs old
+Vikram is 45 yrs old
+Neha is 26 yrs old
+Siddharth is 37 yrs old
+Priya is 24 yrs old
+```
+
 ![awk operation](../assets/awk.png)
 
 ---
@@ -381,7 +464,7 @@ $ join users.txt cities.txt
 
 If a log file or backup archive is too big to open, email, or upload, **`split`** chops it into smaller, equal-sized pieces while leaving the original file untouched.
 
-* **Default:** Splits every **1,000 lines**, naming the output files `xaa`, `xab`, `xac`, etc.
+- **Default:** Splits every **1,000 lines**, naming the output files `xaa`, `xab`, `xac`, etc.
 
 ```bash
 # 1. Split by line count (-l): 500 lines per file, prefixed with "log_part_"
@@ -535,9 +618,9 @@ $ grep "ERROR" /var/log/syslog | wc -l
 
 **Two Main Modes:**
 1. **By Column/Field (`-d` delimiter + `-f` field number):**
-   * Default delimiter is **Tab**. Use `-d` to specify a comma (`,`), colon (`:`), or space (` `).
+  - Default delimiter is **Tab**. Use `-d` to specify a comma (`,`), colon (`:`), or space (` `).
 2. **By Character Position (`-c`):**
-   * Extracts exact character positions from the left (e.g., `-c 1-10`).
+  - Extracts exact character positions from the left (e.g., `-c 1-10`).
 
 **Sample file (`employees.csv`):**
 ```text
